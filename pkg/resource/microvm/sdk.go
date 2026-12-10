@@ -468,7 +468,7 @@ func (rm *resourceManager) sdkDelete(
 	if r.ko.Status.State != nil {
 		if !ackutil.InStrings(*r.ko.Status.State, []string{"RUNNING", "SUSPENDED"}) {
 			return nil, ackrequeue.NeededAfter(
-				fmt.Errorf("resource is in %s state, cannot be deleted",
+				fmt.Errorf("resource is in %s state; waiting to delete (retry in 30s)",
 					*r.ko.Status.State),
 				time.Duration(30)*time.Second,
 			)
